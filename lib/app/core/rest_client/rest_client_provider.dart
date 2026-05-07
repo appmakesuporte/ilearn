@@ -3,10 +3,12 @@ import 'package:ilearn/app/core/result/result.dart';
 import 'package:ilearn/app/data/services_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-class BackendAuthInterceptor extends Interceptor {
+part 'rest_client_provider.g.dart';
+
+class AuthInterceptor extends Interceptor {
   final Ref ref;
 
-  BackendAuthInterceptor({required this.ref});
+  AuthInterceptor({required this.ref});
 
   @override
   Future<void> onRequest(
@@ -23,7 +25,7 @@ class BackendAuthInterceptor extends Interceptor {
 }
 
 @Riverpod(keepAlive: true)
-Dio backendRestClient(Ref ref) {
+Dio restClient(Ref ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl: "backendBaseUrl",
@@ -34,7 +36,7 @@ Dio backendRestClient(Ref ref) {
 
   dio.options.headers['Content-Type'] = 'application/json';
   dio.interceptors.addAll([
-    BackendAuthInterceptor(ref: ref),
+    AuthInterceptor(ref: ref),
     LogInterceptor(
       request: true,
       requestHeader: true,
